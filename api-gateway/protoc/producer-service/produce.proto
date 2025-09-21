@@ -1,0 +1,16 @@
+syntax="proto3";
+
+option go_package = "./genproto/sendpb";
+
+service ProducerService {
+   rpc SendNotification(Request) returns (Response);
+}
+
+message Request {
+  string key = 1;
+  string message = 2;
+}
+
+message Response {
+    string message = 1;
+}

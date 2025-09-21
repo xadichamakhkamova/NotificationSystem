@@ -1,0 +1,14 @@
+syntax="proto3";
+
+option go_package = "./genproto/getpb";
+
+service ConsumerService {
+   rpc GetNotifications(GetNotificationsRequest) returns (stream Orders);
+}
+
+message Orders {
+   string key = 1;
+   string message = 2;
+}
+
+message GetNotificationsRequest {}
